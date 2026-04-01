@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heat Stroke Awareness – Multi Specialty Hospital</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --amber: #FF6B2B;
+    --deep-red: #C0392B;
+    --sun: #FFB347;
+    --cool-blue: #1A6B9E;
+    --teal: #0D9E8A;
+    --sky: #E8F4FD;
+    --white: #FAFAFA;
+    --dark: #0B1120;
+    --mid: #1E2A3A;
+  }
+
+  body {
+    background: #080E18;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    padding: 30px 20px 60px;
+    gap: 0;
+  }
+
+  h1.page-title {
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    opacity: 0.5;
+  }
+
+  h2.page-sub {
+    color: var(--amber);
+    font-family: 'Bebas Neue', cursive;
+    font-size: 28px;
+    letter-spacing: 3px;
+    margin-bottom: 32px;
+  }
+
+  /* PHONE FRAME */
+  .phone {
+    width: 390px;
+    height: 693px; /* 9:16 scaled */
+    background: var(--dark);
+    border-radius: 40px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 0 0 8px #1a1f2e, 0 0 0 10px #2a3040, 0 40px 80px rgba(0,0,0,0.8);
+  }
+
+  /* SCENE WRAPPER */
+  .reel {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+  }
+  .scene.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  /* ────────────────────────────────────────────
+     SCENE 1 – Heat stroke animation
+  ──────────────────────────────────────────── */
+  #s1 {
+    background: linear-gradient(180deg, #FF8C00 0%, #FF4500 40%, #C0180A 100%);
+  }
+
+  .s1-sun {
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFE066 0%, #FFB347 40%, #FF6B2B 100%);
+    box-shadow: 0 0 60px 30px rgba(255,180,0,0.5), 0 0 120px 60px rgba(255,100,0,0.25);
+    animation: sunPulse 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes sunPulse {
+    from { box-shadow: 0 0 60px 30px rgba(255,180,0,0.5), 0 0 120px 60px rgba(255,100,0,0.25); transform: translateX(-50%) scale(1); }
+    to   { box-shadow: 0 0 90px 50px rgba(255,180,0,0.7), 0 0 160px 80px rgba(255,100,0,0.4); transform: translateX(-50%) scale(1.06); }
+  }
+
+  /* Heat wave rays */
+  .rays { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 380px; height: 380px; }
+  .ray {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 2px;
+    height: 130px;
+    background: linear-gradient(to bottom, rgba(255,230,80,0.8), transparent);
+    transform-origin: top center;
+    border-radius: 2px;
+    animation: rayRotate 8s linear infinite;
+  }
+  .ray:nth-child(1)  { transform: rotate(0deg) translateX(-50%);    animation-delay: 0s; }
+  .ray:nth-child(2)  { transform: rotate(30deg) translateX(-50%);   animation-delay: 0.1s; }
+  .ray:nth-child(3)  { transform: rotate(60deg) translateX(-50%);   animation-delay: 0.2s; }
+  .ray:nth-child(4)  { transform: rotate(90deg) translateX(-50%);   animation-delay: 0.3s; }
+  .ray:nth-child(5)  { transform: rotate(120deg) translateX(-50%);  animation-delay: 0.4s; }
+  .ray:nth-child(6)  { transform: rotate(150deg) translateX(-50%);  animation-delay: 0.5s; }
+  .ray:nth-child(7)  { transform: rotate(180deg) translateX(-50%);  animation-delay: 0.6s; }
+  .ray:nth-child(8)  { transform: rotate(210deg) translateX(-50%);  animation-delay: 0.7s; }
+  .ray:nth-child(9)  { transform: rotate(240deg) translateX(-50%);  animation-delay: 0.8s; }
+  .ray:nth-child(10) { transform: rotate(270deg) translateX(-50%);  animation-delay: 0.9s; }
+  .ray:nth-child(11) { transform: rotate(300deg) translateX(-50%);  animation-delay: 1.0s; }
+  .ray:nth-child(12) { transform: rotate(330deg) translateX(-50%);  animation-delay: 1.1s; }
+
+  @keyframes rayRotate {
+    0%,100% { opacity: 0.6; }
+    50%      { opacity: 1; }
+  }
+
+  /* Park ground */
+  .s1-ground {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 55%;
+    background: linear-gradient(180deg, #8B6914 0%, #6B4F10 60%, #3E2D08 100%);
+    border-radius: 60% 60% 0 0 / 12% 12% 0 0;
+  }
+
+  /* Path */
+  .s1-path {
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 100%;
+    background: linear-gradient(180deg, #D4A44C, #AA7B2A);
+    clip-path: polygon(30% 0%, 70% 0%, 90% 100%, 10% 100%);
+  }
+
+  /* Trees */
+  .tree { position: absolute; bottom: 48%; }
+  .tree-trunk { width: 12px; height: 40px; background: #5A3210; margin: 0 auto; border-radius: 3px; }
+  .tree-top   { width: 50px; height: 60px; background: radial-gradient(circle at 50% 60%, #1A5C1A, #0D3D0D); border-radius: 50% 50% 40% 40%; margin: 0 auto; margin-bottom: -10px; }
+  .tree1 { left: 30px; }
+  .tree2 { right: 30px; transform: scale(0.8); }
+  .tree3 { left: 80px; transform: scale(0.65); }
+
+  /* Person walking */
+  .person {
+    position: absolute;
+    bottom: 42%;
+    left: 20%;
+    animation: walkFaint 4s ease-in-out forwards;
+  }
+
+  @keyframes walkFaint {
+    0%   { left: 20%; opacity: 1; transform: rotate(0deg); }
+    50%  { left: 42%; opacity: 0.9; transform: rotate(0deg); }
+    75%  { left: 48%; opacity: 0.7; transform: rotate(5deg); }
+    100% { left: 50%; opacity: 1; transform: rotate(20deg) translateY(10px); }
+  }
+
+  /* SVG person */
+  .person-svg { width: 50px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4)); }
+
+  /* Heat haze lines */
+  .haze {
+    position: absolute;
+    bottom: 38%; left: 0; right: 0;
+    height: 80px;
+    overflow: hidden;
+  }
+  .haze-line {
+    position: absolute;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(255,200,50,0.3), transparent);
+    border-radius: 50%;
+    animation: hazeWave 3s ease-in-out infinite;
+  }
+  .haze-line:nth-child(1) { width: 300px; top: 10px; left: 20px; animation-delay: 0s; }
+  .haze-line:nth-child(2) { width: 250px; top: 30px; left: 60px; animation-delay: 0.4s; }
+  .haze-line:nth-child(3) { width: 320px; top: 50px; left: 10px; animation-delay: 0.8s; }
+  .haze-line:nth-child(4) { width: 200px; top: 68px; left: 80px; animation-delay: 1.2s; }
+
+  @keyframes hazeWave {
+    0%,100% { opacity: 0; transform: scaleX(0.8); }
+    50%      { opacity: 1; transform: scaleX(1.1); }
+  }
+
+  /* Sweat drops */
+  .sweat {
+    position: absolute;
+    width: 6px; height: 10px;
+    background: rgba(150,220,255,0.85);
+    border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+    animation: sweatDrop 2s ease-in infinite;
+  }
+  .sweat:nth-child(1) { top: 5px; left: 18px; animation-delay: 0.3s; }
+  .sweat:nth-child(2) { top: 0px; left: 28px; animation-delay: 0.7s; }
+  .sweat:nth-child(3) { top: 8px; left: 36px; animation-delay: 1.1s; }
+
+  @keyframes sweatDrop {
+    0%   { opacity: 0; transform: translateY(0); }
+    20%  { opacity: 1; }
+    100% { opacity: 0; transform: translateY(25px); }
+  }
+
+  /* Scene 1 text */
+  .s1-label {
+    position: absolute;
+    bottom: 8%;
+    left: 0; right: 0;
+    text-align: center;
+    animation: fadeUp 1s 0.5s both;
+  }
+  .s1-label h3 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 38px;
+    color: #FFF8E1;
+    letter-spacing: 3px;
+    text-shadow: 0 2px 20px rgba(200,80,0,0.8);
+  }
+  .s1-label p {
+    font-size: 12px;
+    color: rgba(255,240,200,0.7);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* Temp badge */
+  .temp-badge {
+    position: absolute;
+    top: 18%;
+    right: 18px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,200,0,0.4);
+    border-radius: 16px;
+    padding: 10px 16px;
+    text-align: center;
+    backdrop-filter: blur(6px);
+    animation: tempPop 0.6s 1s both;
+  }
+  @keyframes tempPop {
+    from { opacity: 0; transform: scale(0.5); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+  .temp-badge .deg {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 36px;
+    color: #FFE066;
+    line-height: 1;
+  }
+  .temp-badge .unit {
+    font-size: 11px;
+    color: rgba(255,240,200,0.8);
+    letter-spacing: 1px;
+  }
+
+  /* ────────────────────────────────────────────
+     SCENE 2 – This can happen to you
+  ──────────────────────────────────────────── */
+  #s2 {
+    background: var(--dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 30px;
+  }
+
+  .s2-bg-circle {
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,107,43,0.15) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    animation: breathe 3s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%,100% { transform: translate(-50%,-50%) scale(1); opacity: 0.6; }
+    50%      { transform: translate(-50%,-50%) scale(1.2); opacity: 1; }
+  }
+
+  .s2-icon {
+    font-size: 80px;
+    margin-bottom: 24px;
+    animation: iconShake 0.5s 0.3s both;
+    position: relative;
+    z-index: 2;
+  }
+  @keyframes iconShake {
+    0%   { opacity: 0; transform: scale(0) rotate(-20deg); }
+    70%  { transform: scale(1.1) rotate(5deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+
+  .s2-eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 16px;
+    position: relative; z-index: 2;
+    animation: fadeUp 0.6s 0.5s both;
+  }
+
+  .s2-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--white);
+    text-align: center;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    position: relative; z-index: 2;
+    animation: fadeUp 0.6s 0.7s both;
+  }
+  .s2-headline em {
+    color: var(--amber);
+    font-style: normal;
+  }
+
+  .s2-divider {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--amber), var(--deep-red));
+    border-radius: 2px;
+    margin: 0 auto 20px;
+    position: relative; z-index: 2;
+    animation: expandLine 0.8s 1s both;
+  }
+  @keyframes expandLine {
+    from { width: 0; opacity: 0; }
+    to   { width: 60px; opacity: 1; }
+  }
+
+  .s2-body {
+    font-size: 16px;
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    line-height: 1.7;
+    position: relative; z-index: 2;
+    animation: fadeUp 0.6s 1.1s both;
+  }
+
+  .s2-body strong {
+    color: var(--sun);
+    font-weight: 600;
+  }
+
+  .s2-clock {
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: fadeUp 0.6s 1.4s both;
+    z-index: 2;
+  }
+  .s2-clock-icon {
+    width: 44px; height: 44px;
+    border: 2px solid var(--amber);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    animation: clockTick 1s step-end infinite;
+  }
+  @keyframes clockTick {
+    0%,100% { border-color: var(--amber); }
+    50%      { border-color: var(--deep-red); }
+  }
+  .s2-clock span {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    letter-spacing: 1px;
+  }
+
+  /* ────────────────────────────────────────────
+     SCENE 3 – Symptoms
+  ──────────────────────────────────────────── */
+  #s3 {
+    background: linear-gradient(160deg, #0B1120 0%, #1A0A0A 100%);
+    padding: 40px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .s3-header {
+    margin-bottom: 28px;
+    animation: fadeUp 0.5s 0.1s both;
+  }
+  .s3-header .eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--deep-red);
+    margin-bottom: 8px;
+  }
+  .s3-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+  }
+  .s3-header h2 span { color: var(--amber); }
+
+  .symptom-list { display: flex; flex-direction: column; gap: 14px; }
+
+  .symptom-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,107,43,0.15);
+    border-radius: 16px;
+    padding: 16px 18px;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.4s ease;
+    animation: slideInLeft 0.5s ease forwards;
+  }
+
+  .symptom-item:nth-child(1) { animation-delay: 0.3s; }
+  .symptom-item:nth-child(2) { animation-delay: 0.5s; }
+  .symptom-item:nth-child(3) { animation-delay: 0.7s; }
+  .symptom-item:nth-child(4) { animation-delay: 0.9s; }
+  .symptom-item:nth-child(5) { animation-delay: 1.1s; }
+
+  @keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-24px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  .symptom-icon-wrap {
+    width: 46px; height: 46px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(255,107,43,0.25), rgba(192,57,43,0.15));
+    border: 1px solid rgba(255,107,43,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .symptom-text h4 {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--white);
+    margin-bottom: 3px;
+  }
+  .symptom-text p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+    font-weight: 300;
+  }
+
+  .s3-footer {
+    margin-top: 20px;
+    text-align: center;
+    animation: fadeUp 0.5s 1.5s both;
+  }
+  .s3-footer p {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgba(255,100,50,0.6);
+    text-transform: uppercase;
+  }
+
+  /* ────────────────────────────────────────────
+     SCENE 4 – Beat the heat
+  ──────────────────────────────────────────── */
+  #s4 {
+    background: linear-gradient(170deg, #041C2E 0%, #0A3347 50%, #041C2E 100%);
+    padding: 36px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .s4-header {
+    margin-bottom: 26px;
+    animation: fadeUp 0.5s 0.1s both;
+    text-align: center;
+  }
+  .s4-header .eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+  .s4-header h2 {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 52px;
+    color: var(--white);
+    letter-spacing: 3px;
+  }
+  .s4-header h2 span { color: #4ECDC4; }
+
+  .tip-grid { display: flex; flex-direction: column; gap: 14px; }
+
+  .tip-card {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    background: rgba(255,255,255,0.04);
+    border-radius: 18px;
+    padding: 16px 18px;
+    border: 1px solid rgba(78,205,196,0.15);
+    opacity: 0;
+    animation: fadeUp 0.5s forwards;
+  }
+  .tip-card:nth-child(1) { animation-delay: 0.3s; }
+  .tip-card:nth-child(2) { animation-delay: 0.5s; }
+  .tip-card:nth-child(3) { animation-delay: 0.7s; }
+  .tip-card:nth-child(4) { animation-delay: 0.9s; }
+
+  .tip-num {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 36px;
+    color: rgba(78,205,196,0.2);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 32px;
+    text-align: center;
+  }
+
+  .tip-content h4 {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .tip-content p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.5;
+  }
+
+  .tip-emoji {
+    font-size: 26px;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  .s4-bar {
+    height: 3px;
+    background: linear-gradient(90deg, #0D9E8A, #1A6B9E);
+    border-radius: 2px;
+    margin: 20px 0 0;
+    animation: expandLine 1s 1.2s both;
+  }
+
+  /* ────────────────────────────────────────────
+     SCENE 5 – CTA
+  ──────────────────────────────────────────── */
+  #s5 {
+    background: linear-gradient(160deg, #041527 0%, #072140 60%, #051830 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 30px;
+    overflow: hidden;
+  }
+
+  /* Animated medical cross bg */
+  .s5-cross-bg {
+    position: absolute;
+    font-size: 500px;
+    color: rgba(255,255,255,0.015);
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    animation: rotateSlow 20s linear infinite;
+    font-weight: 900;
+    line-height: 1;
+  }
+  @keyframes rotateSlow {
+    from { transform: translate(-50%,-50%) rotate(0deg); }
+    to   { transform: translate(-50%,-50%) rotate(360deg); }
+  }
+
+  /* Pulse ring */
+  .pulse-ring {
+    position: absolute;
+    width: 300px; height: 300px;
+    border: 2px solid rgba(78,205,196,0.15);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    animation: pulse-expand 3s ease-out infinite;
+  }
+  .pulse-ring:nth-child(2) { animation-delay: 1s; }
+  .pulse-ring:nth-child(3) { animation-delay: 2s; }
+  @keyframes pulse-expand {
+    0%   { transform: translate(-50%,-50%) scale(0.5); opacity: 1; }
+    100% { transform: translate(-50%,-50%) scale(2); opacity: 0; }
+  }
+
+  .s5-logo-mark {
+    width: 80px; height: 80px;
+    background: linear-gradient(135deg, #0D9E8A, #1A6B9E);
+    border-radius: 24px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 40px;
+    margin-bottom: 28px;
+    position: relative; z-index: 2;
+    animation: popIn 0.6s 0.3s both;
+    box-shadow: 0 0 40px rgba(13,158,138,0.4);
+  }
+  @keyframes popIn {
+    0%   { opacity: 0; transform: scale(0) rotate(-15deg); }
+    80%  { transform: scale(1.1) rotate(3deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+
+  .s5-eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 16px;
+    position: relative; z-index: 2;
+    animation: fadeUp 0.5s 0.6s both;
+  }
+
+  .s5-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--white);
+    text-align: center;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    position: relative; z-index: 2;
+    animation: fadeUp 0.5s 0.8s both;
+  }
+
+  .s5-subtext {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    line-height: 1.6;
+    margin-bottom: 36px;
+    position: relative; z-index: 2;
+    animation: fadeUp 0.5s 1s both;
+  }
+
+  .s5-cta {
+    background: linear-gradient(135deg, #0D9E8A, #1A6B9E);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 16px 40px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    position: relative; z-index: 2;
+    animation: fadeUp 0.5s 1.2s both;
+    box-shadow: 0 8px 32px rgba(13,158,138,0.4);
+    text-transform: uppercase;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .s5-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(13,158,138,0.6);
+  }
+
+  .s5-tagline {
+    position: absolute;
+    bottom: 40px;
+    left: 0; right: 0;
+    text-align: center;
+    z-index: 2;
+    animation: fadeUp 0.5s 1.5s both;
+  }
+  .s5-tagline p {
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .s5-tagline strong {
+    color: rgba(78,205,196,0.7);
+    font-weight: 500;
+  }
+
+  /* ────────────────────────────────────────────
+     SHARED
+  ──────────────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* TIMELINE CONTROLS */
+  .controls {
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 390px;
+  }
+
+  .scene-tabs {
+    display: flex;
+    gap: 8px;
+  }
+
+  .tab-btn {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.5);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 0.5px;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: var(--dark);
+    font-weight: 600;
+  }
+
+  .playbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+  .play-btn {
+    background: var(--amber);
+    border: none;
+    border-radius: 50%;
+    width: 40px; height: 40px;
+    color: var(--dark);
+    font-size: 16px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+  .play-btn:hover { transform: scale(1.1); }
+
+  .progress-track {
+    flex: 1;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--amber), var(--deep-red));
+    border-radius: 2px;
+    width: 0%;
+    transition: width 0.3s linear;
+  }
+
+  .scene-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 1px;
+    text-align: center;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<h1 class="page-title">Motion Reel Storyboard</h1>
+<h2 class="page-sub">Heat Stroke Awareness Campaign</h2>
+
+<div class="phone">
+  <div class="reel">
+
+    <!-- SCENE 1 – Heat animation -->
+    <div class="scene active" id="s1">
+      <div class="s1-sun"></div>
+      <div class="rays">
+        <div class="ray"></div><div class="ray"></div><div class="ray"></div>
+        <div class="ray"></div><div class="ray"></div><div class="ray"></div>
+        <div class="ray"></div><div class="ray"></div><div class="ray"></div>
+        <div class="ray"></div><div class="ray"></div><div class="ray"></div>
+      </div>
+      <div class="temp-badge">
+        <div class="deg">42°</div>
+        <div class="unit">Celsius</div>
+      </div>
+      <div class="s1-ground">
+        <div class="s1-path"></div>
+        <div class="tree tree1"><div class="tree-top"></div><div class="tree-trunk"></div></div>
+        <div class="tree tree2"><div class="tree-top"></div><div class="tree-trunk"></div></div>
+        <div class="tree tree3"><div class="tree-top"></div><div class="tree-trunk"></div></div>
+      </div>
+      <div class="haze">
+        <div class="haze-line"></div><div class="haze-line"></div>
+        <div class="haze-line"></div><div class="haze-line"></div>
+      </div>
+      <div class="person">
+        <div class="sweat"></div><div class="sweat"></div><div class="sweat"></div>
+        <svg class="person-svg" viewBox="0 0 60 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Head -->
+          <circle cx="30" cy="16" r="12" fill="#F4C2A1"/>
+          <!-- Body -->
+          <rect x="18" y="30" width="24" height="36" rx="6" fill="#E74C3C"/>
+          <!-- Left arm – raised partially (walking) -->
+          <rect x="4" y="33" width="14" height="6" rx="3" fill="#F4C2A1" transform="rotate(20,4,33)"/>
+          <!-- Right arm -->
+          <rect x="42" y="33" width="14" height="6" rx="3" fill="#F4C2A1" transform="rotate(-25,56,33)"/>
+          <!-- Left leg -->
+          <rect x="18" y="64" width="10" height="34" rx="5" fill="#2C3E50" transform="rotate(10,18,64)"/>
+          <!-- Right leg -->
+          <rect x="32" y="64" width="10" height="34" rx="5" fill="#2C3E50" transform="rotate(-15,42,64)"/>
+          <!-- Shoes -->
+          <ellipse cx="22" cy="98" rx="8" ry="5" fill="#1A252F" transform="rotate(10,22,98)"/>
+          <ellipse cx="40" cy="96" rx="8" ry="5" fill="#1A252F" transform="rotate(-15,40,96)"/>
+          <!-- Face exhaustion marks -->
+          <path d="M25 14 Q27 18 29 14" stroke="#C0392B" stroke-width="1.5" fill="none"/>
+          <circle cx="24" cy="13" r="2" fill="#555"/>
+          <circle cx="36" cy="13" r="2" fill="#555"/>
+        </svg>
+      </div>
+      <div class="s1-label">
+        <h3>DANGEROUS HEAT</h3>
+        <p>A silent threat in summer</p>
+      </div>
+    </div>
+
+    <!-- SCENE 2 – This can happen to you -->
+    <div class="scene" id="s2">
+      <div class="s2-bg-circle"></div>
+      <div class="s2-icon">🧠</div>
+      <div class="s2-eyebrow">Health Alert</div>
+      <h2 class="s2-headline">This can happen<br>to <em>your</em> body, too.</h2>
+      <div class="s2-divider"></div>
+      <p class="s2-body">
+        Heat Stroke can overpower you<br>
+        in a matter of <strong>minutes</strong>.<br><br>
+        Your brain, heart & organs<br>are at immediate risk.
+      </p>
+      <div class="s2-clock">
+        <div class="s2-clock-icon">⏱</div>
+        <span>Critical window: under 10 minutes</span>
+      </div>
+    </div>
+
+    <!-- SCENE 3 – Symptoms -->
+    <div class="scene" id="s3">
+      <div class="s3-header">
+        <div class="eyebrow">Warning Signs</div>
+        <h2>Watch for these<br><span>symptoms:</span></h2>
+      </div>
+      <div class="symptom-list">
+        <div class="symptom-item">
+          <div class="symptom-icon-wrap">🤢</div>
+          <div class="symptom-text"><h4>Nausea</h4><p>Upset stomach, urge to vomit</p></div>
+        </div>
+        <div class="symptom-item">
+          <div class="symptom-icon-wrap">🌀</div>
+          <div class="symptom-text"><h4>Confusion</h4><p>Disorientation, mental fog</p></div>
+        </div>
+        <div class="symptom-item">
+          <div class="symptom-icon-wrap">👁</div>
+          <div class="symptom-text"><h4>Blurred Vision</h4><p>Difficulty seeing clearly</p></div>
+        </div>
+        <div class="symptom-item">
+          <div class="symptom-icon-wrap">💨</div>
+          <div class="symptom-text"><h4>Shallow Breathing</h4><p>Rapid, weak breaths</p></div>
+        </div>
+        <div class="symptom-item">
+          <div class="symptom-icon-wrap">🔴</div>
+          <div class="symptom-text"><h4>Red / Swollen Skin</h4><p>Hot, flushed, dry skin</p></div>
+        </div>
+      </div>
+      <div class="s3-footer"><p>⚠ Don't ignore these signs</p></div>
+    </div>
+
+    <!-- SCENE 4 – Beat the heat -->
+    <div class="scene" id="s4">
+      <div class="s4-header">
+        <div class="eyebrow">Prevention Tips</div>
+        <h2><span>Beat</span> the Heat</h2>
+      </div>
+      <div class="tip-grid">
+        <div class="tip-card">
+          <div class="tip-num">01</div>
+          <div class="tip-content">
+            <h4>Stay Hydrated</h4>
+            <p>Drink water with electrolytes regularly throughout the day</p>
+          </div>
+          <div class="tip-emoji">💧</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-num">02</div>
+          <div class="tip-content">
+            <h4>Limit Heat Exposure</h4>
+            <p>Even indoors, avoid rooms with poor ventilation</p>
+          </div>
+          <div class="tip-emoji">🏠</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-num">03</div>
+          <div class="tip-content">
+            <h4>Light-Coloured Clothes</h4>
+            <p>Wear loose, breathable fabrics that reflect sunlight</p>
+          </div>
+          <div class="tip-emoji">👕</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-num">04</div>
+          <div class="tip-content">
+            <h4>Take Frequent Breaks</h4>
+            <p>Rest in shade during physical outdoor activity</p>
+          </div>
+          <div class="tip-emoji">🧘</div>
+        </div>
+      </div>
+      <div class="s4-bar"></div>
+    </div>
+
+    <!-- SCENE 5 – CTA -->
+    <div class="scene" id="s5">
+      <div class="s5-cross-bg">+</div>
+      <div class="pulse-ring"></div>
+      <div class="pulse-ring"></div>
+      <div class="pulse-ring"></div>
+      <div class="s5-logo-mark">🏥</div>
+      <div class="s5-eyebrow">Your Health Comes First</div>
+      <h2 class="s5-headline">Visit Your<br>Nearest Hospital</h2>
+      <p class="s5-subtext">
+        Prevent and protect yourself<br>
+        from heatstroke before it's too late.
+      </p>
+      <button class="s5-cta">Find a Hospital Near You</button>
+      <div class="s5-tagline">
+        <p>Powered by <strong>Multi Specialty Hospital</strong></p>
+      </div>
+    </div>
+
+  </div><!-- /reel -->
+</div><!-- /phone -->
+
+<!-- Controls -->
+<div class="controls">
+  <div class="scene-tabs" id="sceneTabs">
+    <button class="tab-btn active" data-scene="0">Scene 1</button>
+    <button class="tab-btn" data-scene="1">Scene 2</button>
+    <button class="tab-btn" data-scene="2">Scene 3</button>
+    <button class="tab-btn" data-scene="3">Scene 4</button>
+    <button class="tab-btn" data-scene="4">Scene 5</button>
+  </div>
+  <div class="playbar">
+    <button class="play-btn" id="playBtn">▶</button>
+    <div class="progress-track" id="progressTrack">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+  <div class="scene-label" id="sceneLabel">Scene 1 of 5 — Heat Stroke Animation</div>
+</div>
+
+<script>
+  const scenes = document.querySelectorAll('.scene');
+  const tabs = document.querySelectorAll('.tab-btn');
+  const playBtn = document.getElementById('playBtn');
+  const progressFill = document.getElementById('progressFill');
+  const sceneLabel = document.getElementById('sceneLabel');
+
+  const labels = [
+    'Scene 1 of 5 — Heat Stroke Animation',
+    'Scene 2 of 5 — This Can Happen To You',
+    'Scene 3 of 5 — Symptom Awareness',
+    'Scene 4 of 5 — Beat The Heat Tips',
+    'Scene 5 of 5 — Call To Action'
+  ];
+
+  let current = 0;
+  let playing = false;
+  let timer = null;
+  const SCENE_DURATION = 4000;
+
+  function goToScene(idx) {
+    scenes[current].classList.remove('active');
+    tabs[current].classList.remove('active');
+    current = idx;
+    scenes[current].classList.add('active');
+    tabs[current].classList.add('active');
+    sceneLabel.textContent = labels[current];
+    progressFill.style.width = ((current) / (scenes.length - 1) * 100) + '%';
+  }
+
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      stopPlayback();
+      goToScene(parseInt(btn.dataset.scene));
+    });
+  });
+
+  function startPlayback() {
+    playing = true;
+    playBtn.textContent = '⏸';
+    let start = Date.now();
+    let startScene = current;
+
+    function tick() {
+      if (!playing) return;
+      const elapsed = Date.now() - start;
+      const sceneProgress = Math.min(elapsed / SCENE_DURATION, 1);
+      const totalProgress = (startScene + sceneProgress) / scenes.length;
+      progressFill.style.width = (totalProgress * 100) + '%';
+
+      if (elapsed >= SCENE_DURATION) {
+        if (current < scenes.length - 1) {
+          current++;
+          scenes.forEach(s => s.classList.remove('active'));
+          tabs.forEach(t => t.classList.remove('active'));
+          scenes[current].classList.add('active');
+          tabs[current].classList.add('active');
+          sceneLabel.textContent = labels[current];
+          startScene = current;
+          start = Date.now();
+        } else {
+          stopPlayback();
+          progressFill.style.width = '100%';
+          return;
+        }
+      }
+      timer = requestAnimationFrame(tick);
+    }
+    timer = requestAnimationFrame(tick);
+  }
+
+  function stopPlayback() {
+    playing = false;
+    playBtn.textContent = '▶';
+    if (timer) cancelAnimationFrame(timer);
+  }
+
+  playBtn.addEventListener('click', () => {
+    if (playing) {
+      stopPlayback();
+    } else {
+      if (current === scenes.length - 1) {
+        goToScene(0);
+        progressFill.style.width = '0%';
+      }
+      startPlayback();
+    }
+  });
+</script>
+</body>
+</html>
